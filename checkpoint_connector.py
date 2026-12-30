@@ -28,7 +28,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # imports specific to this connector
-from checkpoint_consts import *
+import checkpoint_consts as consts
 
 
 # Define the App Class
@@ -180,24 +180,24 @@ class CheckpointConnector(BaseConnector):
                 data=json.dumps(body),
                 headers=self._headers,
                 verify=not config.get("allow_insecure_connection", False),
-                timeout=CHECKPOINT_DEFAULT_REQUEST_TIMEOUT,
+                timeout=consts.CHECKPOINT_DEFAULT_REQUEST_TIMEOUT,
             )
         except Exception as e:
             return action_result.set_status(
-                phantom.APP_ERROR, CHECKPOINT_ERR_DEVICE_CONNECTIVITY.format(e)
+                phantom.APP_ERROR, consts.CHECKPOINT_ERR_DEVICE_CONNECTIVITY.format(e)
             ), None
 
         try:
             resp_json = response.json()
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, CHECKPOINT_ERR_DEVICE_CONNECTIVITY_NOFORMAT
+                phantom.APP_ERROR, consts.CHECKPOINT_ERR_DEVICE_CONNECTIVITY_NOFORMAT
             ), None
 
         if response.status_code != 200:
             action_result.set_status(
                 phantom.APP_ERROR,
-                CHECKPOINT_ERR_DEVICE_CONNECTIVITY.format(resp_json.get("message")),
+                consts.CHECKPOINT_ERR_DEVICE_CONNECTIVITY.format(resp_json.get("message")),
             )
 
             if resp_json.get("warnings"):
@@ -404,15 +404,17 @@ class CheckpointConnector(BaseConnector):
 
     def _test_connectivity(self, param):
         # Progress
-        self.save_progress(CHECKPOINT_PROG_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.CHECKPOINT_PROG_USING_BASE_URL, base_url=self._base_url)
 
         status = self._set_auth_sid(self)
 
         if phantom.is_fail(status):
-            self.append_to_message(CHECKPOINT_ERR_CONNECTIVITY_TEST)
+            self.append_to_message(consts.CHECKPOINT_ERR_CONNECTIVITY_TEST)
             return self.get_status()
 
-        return self.set_status_save_progress(phantom.APP_SUCCESS, CHECKPOINT_SUCC_CONNECTIVITY_TEST)
+        return self.set_status_save_progress(
+            phantom.APP_SUCCESS, consts.CHECKPOINT_SUCC_CONNECTIVITY_TEST
+        )
 
     def _list_policies(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")

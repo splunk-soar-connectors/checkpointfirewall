@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 4.0.0 <br>
 Product Vendor: Check Point Software Technologies <br>
 Product Name: Check Point Firewall <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 This app supports a variety of endpoint and network based containment actions on Check Point Firewall
 
